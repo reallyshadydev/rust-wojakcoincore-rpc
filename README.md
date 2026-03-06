@@ -15,7 +15,7 @@ This git package compiles into two crates.
 Given below is an example of how to connect to the Wojakcoin Core JSON-RPC for a Wojakcoin Core node running on `localhost`
 and print out the hash of the latest block.
 
-It assumes that the node has password authentication setup, the RPC interface is enabled at port `20759` (Wojakcoin default)
+It assumes that the node has password authentication setup, the RPC interface is enabled at port `20760` (Wojakcoin/wojakcore default)
 and the node is set up to accept RPC connections.
 
 ```rust
@@ -24,7 +24,7 @@ extern crate wojakcoincore_rpc;
 use wojakcoincore_rpc::{Auth, Client, RpcApi};
 
 fn main() {
-    let rpc = Client::new("http://localhost:20759",
+    let rpc = Client::new("http://localhost:20760",
                           Auth::UserPass("<FILL RPC USERNAME>".to_string(),
                                          "<FILL RPC PASSWORD>".to_string())).unwrap();
     let best_block_hash = rpc.get_best_block_hash().unwrap();

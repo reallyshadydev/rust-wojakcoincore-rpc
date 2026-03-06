@@ -8,12 +8,12 @@
 // If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 //
 
-extern crate bellscoincore_rpc;
+extern crate wojakcoincore_rpc;
 extern crate jsonrpc;
 extern crate serde;
 extern crate serde_json;
 
-use bellscoincore_rpc::{Client, Error, Result, RpcApi};
+use wojakcoincore_rpc::{Client, Error, Result, RpcApi};
 
 pub struct RetryClient {
     client: Client,

@@ -8,11 +8,11 @@
 // If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 //
 
-//! A very simple example used as a self-test of this library against a Bitcoin
+//! A very simple example used as a self-test of this library against a Wojakcoin
 //! Core node.
-extern crate bellscoincore_rpc;
+extern crate wojakcoincore_rpc;
 
-use bellscoincore_rpc::{bellscoin, Auth, Client, Error, RpcApi};
+use wojakcoincore_rpc::{wojakcoin, Auth, Client, Error, RpcApi};
 
 fn main_result() -> Result<(), Error> {
     let mut args = std::env::args();
@@ -35,10 +35,10 @@ fn main_result() -> Result<(), Error> {
     println!("best block hash by height: {}", best_block_hash_by_height);
     assert_eq!(best_block_hash_by_height, best_block_hash);
 
-    let bellscoin_block: bellscoin::Block = rpc.get_by_id(&best_block_hash)?;
-    println!("best block hash by `get`: {}", bellscoin_block.header.prev_blockhash);
-    let bellscoin_tx: bellscoin::Transaction = rpc.get_by_id(&bellscoin_block.txdata[0].txid())?;
-    println!("tx by `get`: {}", bellscoin_tx.txid());
+    let wojakcoin_block: wojakcoin::Block = rpc.get_by_id(&best_block_hash)?;
+    println!("best block hash by `get`: {}", wojakcoin_block.header.prev_blockhash);
+    let wojakcoin_tx: wojakcoin::Transaction = rpc.get_by_id(&wojakcoin_block.txdata[0].txid())?;
+    println!("tx by `get`: {}", wojakcoin_tx.txid());
 
     Ok(())
 }

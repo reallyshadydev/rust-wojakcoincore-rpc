@@ -77,12 +77,35 @@ pub mod serde_hex {
     }
 }
 
+/// Deserialize softforks from either a map (Bitcoin Core style) or an array (wojakcore/older Core style).
+pub mod softforks_compat {
+    use std::collections::HashMap;
+    use serde::de::{Deserializer, Error};
+    use serde::Deserialize;
+    use super::Softfork;
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<HashMap<String, Softfork>, D::Error> {
+        let v = serde_json::Value::deserialize(d)?;
+        match v {
+            serde_json::Value::Object(_) => serde_json::from_value(v).map_err(D::Error::custom),
+            serde_json::Value::Array(_) => Ok(HashMap::new()),
+            _ => Err(D::Error::custom("softforks: expected map or array")),
+        }
+    }
+}
+
 /// Used to represent values that can either be a string or a string array.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(untagged)]
 pub enum StringOrStringArray {
 	String(String),
 	StringArray(Vec<String>),
+}
+
+impl Default for StringOrStringArray {
+    fn default() -> Self {
+        StringOrStringArray::String(String::new())
+    }
 }
 
 #[derive(Clone, PartialEq, Eq, Debug, Deserialize, Serialize)]
@@ -1050,12 +1073,13 @@ pub struct GetBlockchainInfoResult {
     #[serde(rename = "verificationprogress")]
     pub verification_progress: f64,
     /// Estimate of whether this node is in Initial Block Download mode
-    #[serde(rename = "initialblockdownload")]
+    #[serde(rename = "initialblockdownload", default)]
     pub initial_block_download: bool,
     /// Total amount of work in active chain, in hexadecimal
     #[serde(rename = "chainwork", with = "crate::serde_hex")]
     pub chain_work: Vec<u8>,
     /// The estimated size of the block and undo files on disk
+    #[serde(default)]
     pub size_on_disk: u64,
     /// If the blocks are subject to pruning
     pub pruned: bool,
@@ -1066,10 +1090,11 @@ pub struct GetBlockchainInfoResult {
     pub automatic_pruning: Option<bool>,
     /// The target size used by pruning (only present if automatic pruning is enabled)
     pub prune_target_size: Option<u64>,
-    /// Status of softforks in progress
-    #[serde(default)]
+    /// Status of softforks in progress (map in Bitcoin Core, array in wojakcore — array accepted, map used)
+    #[serde(default, deserialize_with = "crate::softforks_compat::deserialize")]
     pub softforks: HashMap<String, Softfork>,
     /// Any network and blockchain warnings.
+    #[serde(default)]
     pub warnings: StringOrStringArray,
 }
 

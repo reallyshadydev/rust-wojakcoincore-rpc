@@ -27,7 +27,7 @@ impl<C: RpcApi> Queryable<C> for wojakcoin::block::Block {
 
     fn query(rpc: &C, id: &Self::Id) -> Result<Self> {
         let rpc_name = "getblock";
-        let hex: String = rpc.call(rpc_name, &[serde_json::to_value(id)?, 0.into()])?;
+        let hex: String = rpc.call(rpc_name, &[serde_json::to_value(id)?, false.into()])?;
         let bytes: Vec<u8> = wojakcoin::hashes::hex::FromHex::from_hex(&hex)?;
         Ok(wojakcoin::consensus::encode::deserialize(&bytes)?)
     }

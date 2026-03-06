@@ -334,16 +334,16 @@ pub trait RpcApi: Sized {
     }
 
     fn get_block(&self, hash: &wojakcoin::BlockHash) -> Result<Block> {
-        let hex: String = self.call("getblock", &[into_json(hash)?, 0.into()])?;
+        let hex: String = self.call("getblock", &[into_json(hash)?, false.into()])?;
         deserialize_hex(&hex)
     }
 
     fn get_block_hex(&self, hash: &wojakcoin::BlockHash) -> Result<String> {
-        self.call("getblock", &[into_json(hash)?, 0.into()])
+        self.call("getblock", &[into_json(hash)?, false.into()])
     }
 
     fn get_block_info(&self, hash: &wojakcoin::BlockHash) -> Result<json::GetBlockResult> {
-        self.call("getblock", &[into_json(hash)?, 1.into()])
+        self.call("getblock", &[into_json(hash)?, true.into()])
     }
     //TODO(stevenroose) add getblock_txs
 
